@@ -66,17 +66,19 @@ export default function Inicio({ lang, cat }: { lang: Lang; cat: Categoria }) {
                 <Link
                   href={ruta(lang, cat.slug, "servicios")}
                   className={`group relative flex h-full flex-col items-center rounded-t-[999px] border px-8 pb-10 pt-16 text-center transition-transform duration-500 hover:-translate-y-2 ${
-                    p.destacado ? "border-oro bg-laca text-papel" : "border-oro/50 bg-papel"
+                    p.premium
+                      ? "border-champan bg-laca text-papel shadow-[0_30px_60px_-30px_rgb(20_18_16/0.6)] ring-1 ring-champan/30 ring-offset-4 ring-offset-papel-2"
+                      : "border-oro/50 bg-papel"
                   }`}
                 >
-                  <p className="versalitas text-[0.6rem] text-oro">{p.etiqueta}</p>
-                  <h3 className="titulo mt-4 text-3xl">{p.nombre}</h3>
-                  <p className={`mt-4 text-[0.9rem] leading-relaxed ${p.destacado ? "text-papel/75" : "text-suave"}`}>
+                  <p className={`versalitas text-[0.6rem] ${p.premium ? "text-champan" : "text-oro"}`}>{p.etiqueta}</p>
+                  <h3 className={`titulo mt-4 text-3xl ${p.premium ? "texto-champan" : ""}`}>{p.nombre}</h3>
+                  <p className={`mt-4 text-[0.9rem] leading-relaxed ${p.premium ? "text-papel/75 italic" : "text-suave"}`}>
                     {p.descripcion}
                   </p>
                   <p className="titulo mt-6 text-3xl">{p.usd}</p>
                   <p className="text-[0.75rem] opacity-60">{p.mxn}</p>
-                  <span className="versalitas mt-8 inline-flex items-center gap-2 text-oro">
+                  <span className={`versalitas mt-8 inline-flex items-center gap-2 ${p.premium ? "text-champan" : "text-oro"}`}>
                     {t.verDetalle} <Flecha />
                   </span>
                 </Link>

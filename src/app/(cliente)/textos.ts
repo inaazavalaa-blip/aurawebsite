@@ -60,7 +60,7 @@ const fotosEs = {
     "Cuerpo completo de lado.",
     "Dos o tres looks que uses seguido.",
   ],
-  vip: "Tu armario abierto, por secciones, para preparar la sesión de armario.",
+  vip: "Tu armario abierto, por secciones: con estas fotos hacemos tu Wardrobe Edit.",
 };
 
 const fotosEn = {
@@ -71,7 +71,7 @@ const fotosEn = {
     "Full body from the side.",
     "Two or three outfits you wear often.",
   ],
-  vip: "Your open wardrobe, section by section, to prepare the wardrobe session.",
+  vip: "Your open wardrobe, section by section: we use these photos for your Wardrobe Edit.",
 };
 
 export const textosCliente = {

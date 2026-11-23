@@ -66,10 +66,12 @@ export default function ContratarEnLinea({
               aria-checked={activoP}
               onClick={() => setPaquete(p.id)}
               className={`rounded-[1.5rem] border p-6 text-left transition ${
-                activoP ? "border-oro bg-laca text-papel shadow-lg" : "border-tinta/15 bg-papel hover:border-oro/60"
+                activoP
+                  ? `${p.premium ? "border-champan" : "border-oro"} bg-laca text-papel shadow-lg`
+                  : `${p.premium ? "border-champan" : "border-tinta/15"} bg-papel hover:border-oro/60`
               }`}
             >
-              <span className="versalitas text-[0.55rem] text-oro">{p.etiqueta}</span>
+              <span className={`versalitas text-[0.55rem] ${p.premium && activoP ? "text-champan" : "text-oro"}`}>{p.etiqueta}</span>
               <span className="titulo mt-2 block text-2xl">{p.nombre}</span>
               <span className="titulo mt-4 block text-3xl">{moneda === "usd" ? p.usd : p.mxn}</span>
               <span className={`mt-3 block text-[0.85rem] leading-relaxed ${activoP ? "text-papel/70" : "text-suave"}`}>{p.descripcion}</span>

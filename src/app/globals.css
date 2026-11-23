@@ -10,6 +10,7 @@
   --flora: #f3d33b;
   --oro: #b8892e;
   --pan: #d9b45a;
+  --champan: #d6c39d;
   --laca: #141210;
   --tinta: #1d1a16;
   --suave: #6b6153;
@@ -37,6 +38,7 @@
   --color-flora: var(--flora);
   --color-oro: var(--oro);
   --color-pan: var(--pan);
+  --color-champan: var(--champan);
   --color-laca: var(--laca);
   --color-tinta: var(--tinta);
   --color-suave: var(--suave);
@@ -89,6 +91,18 @@ body {
 
 .dorado {
   background: linear-gradient(135deg, #8a6420 0%, #d9b45a 28%, #f6e3a1 46%, #b8892e 64%, #7a5718 100%);
+}
+
+/* Champán: el oro apagado de la experiencia premium. */
+.champan {
+  background: linear-gradient(135deg, #8f7a55 0%, #cdb78e 26%, #f4ead4 48%, #c2aa7d 68%, #85704c 100%);
+}
+
+.texto-champan {
+  background: linear-gradient(135deg, #b9a173 0%, #ecdfc2 45%, #c9b186 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .texto-dorado {

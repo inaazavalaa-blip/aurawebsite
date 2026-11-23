@@ -19,7 +19,16 @@ export type Paquete = {
   usd: string;
   mxn: string;
   incluye: string[];
+  /** Paquete preseleccionado al contratar. */
   destacado?: boolean;
+  /** Experiencia de gama alta: se muestra con acentos champán y más presencia. */
+  premium?: boolean;
+  /** Beneficios exclusivos del paquete premium, además de lo que dice `incluye`. */
+  exclusivos?: { titulo: string; texto: string }[];
+  /** Plazo de entrega. */
+  entrega?: string;
+  /** Alcance y límites operativos del servicio. */
+  condiciones?: string[];
 };
 
 export type AreaId = "color" | "rostro" | "silueta" | "armario" | "estilo";
@@ -152,17 +161,46 @@ function paquetes(lang: Lang, hombre: boolean): Paquete[] {
       destacado: true,
     },
     {
-      etiqueta: "Experiencia total",
-      nombre: "VIP · Armario Cápsula",
-      corto: "VIP",
-      descripcion: "La renovación completa: imagen, armario y un catálogo de compras a tu medida.",
-      incluye: [
-        "Todo lo del paquete Transformación",
-        "Dos sesiones en vivo de 60 minutos",
-        "Detox y organización de armario en vivo",
-        "Armario cápsula con más de 20 combinaciones",
-        "Ruta de compras con enlaces directos",
-        "30 días de acompañamiento y revisión de looks",
+      etiqueta: "The Signature Experience",
+      nombre: "AURA · Ultimate Transformation",
+      corto: "Ultimate",
+      descripcion:
+        "Tu transformación de imagen completa. Desde descubrir tu identidad hasta crear un armario que la refleje.",
+      incluye: ["Todo lo de Transformación de Estilo"],
+      premium: true,
+      exclusivos: [
+        {
+          titulo: "The Wardrobe Edit",
+          texto: "Una evaluación personalizada de tu armario, con una guía clara de qué conservar, qué reestilizar y qué reemplazar.",
+        },
+        {
+          titulo: "Your Signature Capsule Wardrobe",
+          texto:
+            "Un armario curado a partir de tu estilo de vida, tu estilo personal y tu paleta de color, con más de 20 combinaciones completas.",
+        },
+        {
+          titulo: "The Personal Shopping Edit",
+          texto:
+            "Una guía de compras personalizada con hasta 10 piezas seleccionadas, enlaces directos y recomendaciones para completar tu armario.",
+        },
+        {
+          titulo: "Two Private Styling Sessions",
+          texto:
+            "Dos sesiones individuales en línea de 60 minutos, dedicadas a la estrategia de tu armario y a poner en práctica tus nuevos looks.",
+        },
+        {
+          titulo: "Personal Styling Review",
+          texto: "Dos rondas de revisión de tus looks, con hasta tres outfits por ronda.",
+        },
+      ],
+      entrega: "Entrega en 10 días hábiles desde que recibimos todos tus materiales.",
+      condiciones: [
+        "El análisis de armario se hace a partir de las fotografías que nos envías.",
+        "La guía de compras incluye hasta 10 recomendaciones seleccionadas.",
+        "Aura no compra productos en nombre de sus clientes.",
+        "Las revisiones de looks son dos envíos de hasta tres outfits cada uno, y ambos se solicitan dentro de los 14 días naturales posteriores a la entrega.",
+        "Las consultas, combinaciones y recomendaciones de compra adicionales se cobran por separado.",
+        "Las sesiones se agendan con anticipación.",
       ],
     },
   ];
@@ -186,17 +224,44 @@ function paquetes(lang: Lang, hombre: boolean): Paquete[] {
       destacado: true,
     },
     {
-      etiqueta: "The full experience",
-      nombre: "VIP · Capsule Wardrobe",
-      corto: "VIP",
-      descripcion: "The complete renewal: image, wardrobe and a shopping guide tailored to you.",
-      incluye: [
-        "Everything in the Transformation package",
-        "Two 60-minute live sessions",
-        "Live wardrobe detox and organisation",
-        "Capsule wardrobe with 20+ combinations",
-        "Shopping route with direct links",
-        "30 days of support and outfit reviews",
+      etiqueta: "The Signature Experience",
+      nombre: "AURA · Ultimate Transformation",
+      corto: "Ultimate",
+      descripcion: "Your complete image transformation. From discovering your identity to creating a wardrobe that reflects it.",
+      incluye: ["Everything in Style Transformation"],
+      premium: true,
+      exclusivos: [
+        {
+          titulo: "The Wardrobe Edit",
+          texto: "A personalised wardrobe evaluation, with a clear guide on what to keep, what to restyle and what to replace.",
+        },
+        {
+          titulo: "Your Signature Capsule Wardrobe",
+          texto:
+            "A curated wardrobe concept built on your lifestyle, personal style and colour palette, with 20+ complete outfit combinations.",
+        },
+        {
+          titulo: "The Personal Shopping Edit",
+          texto:
+            "A personalised shopping guide featuring up to 10 carefully selected pieces, direct shopping links and recommendations to complete your wardrobe.",
+        },
+        {
+          titulo: "Two Private Styling Sessions",
+          texto: "Two individual 60-minute online sessions focused on wardrobe strategy and putting your new looks into practice.",
+        },
+        {
+          titulo: "Personal Styling Review",
+          texto: "Two outfit review rounds, with up to three outfits per round.",
+        },
+      ],
+      entrega: "Delivered within 10 business days of receiving all your materials.",
+      condiciones: [
+        "The wardrobe analysis is based on the photographs you send us.",
+        "The shopping guide includes up to 10 selected recommendations.",
+        "Aura does not purchase products on behalf of clients.",
+        "Outfit reviews are two submissions of up to three outfits each, and both must be requested within 14 calendar days of delivery.",
+        "Additional consultations, outfit combinations and shopping recommendations are charged separately.",
+        "Sessions must be scheduled in advance.",
       ],
     },
   ];

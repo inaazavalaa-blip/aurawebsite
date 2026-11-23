@@ -4,13 +4,20 @@ export type MarcoTipo = "arco" | "sol" | "cuadrilobulo";
 
 type Props = { children?: ReactNode; className?: string };
 
-/** Arco con doble filete dorado y negro, como la etiqueta de un frasco de perfume. */
-export function MarcoArco({ children, className = "" }: Props) {
+/**
+ * Arco con doble filete dorado y negro, como la etiqueta de un frasco de perfume.
+ * `champan` cambia el oro por champán (experiencia premium).
+ */
+export function MarcoArco({ children, className = "", champan = false }: Props & { champan?: boolean }) {
+  const metal = champan ? "champan" : "dorado";
+  const sombra = champan
+    ? "shadow-[0_40px_80px_-30px_rgb(20_18_16/0.7)]"
+    : "shadow-[0_30px_60px_-30px_rgb(20_18_16/0.55)]";
   return (
     <div className={`relative ${className}`}>
-      <div className="dorado grid h-full rounded-t-[999px] p-[3.2%] shadow-[0_30px_60px_-30px_rgb(20_18_16/0.55)]">
+      <div className={`${metal} grid h-full rounded-t-[999px] p-[3.2%] ${sombra}`}>
         <div className="grid rounded-t-[999px] bg-laca p-[1.6%]">
-          <div className="dorado grid rounded-t-[999px] p-[0.8%]">
+          <div className={`${metal} grid rounded-t-[999px] p-[0.8%]`}>
             <div className="relative overflow-hidden rounded-t-[999px] bg-papel-2">{children}</div>
           </div>
         </div>
