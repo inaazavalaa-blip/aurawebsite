@@ -134,8 +134,8 @@ export const pasosProceso: Record<Lang, { numeral: string; titulo: string; texto
 
 /** Precios: se escriben una sola vez y sirven para lo que se muestra y para lo que se cobra. */
 const precios: { id: PaqueteId; usd: number; mxn: number }[] = [
-  { id: "transformacion", usd: 139, mxn: 2790 },
-  { id: "vip", usd: 280, mxn: 5500 },
+  { id: "transformacion", usd: 199, mxn: 3990 },
+  { id: "vip", usd: 349, mxn: 6990 },
 ];
 
 const formato = (n: number) => n.toLocaleString("en-US");
